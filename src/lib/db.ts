@@ -13,9 +13,13 @@ const pool = mysql.createPool({
   password: process.env.MYSQL_PASSWORD,
   database: process.env.MYSQL_DATABASE,
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 3, // Reduced from 10 to minimize connection usage on shared hosting
+  maxIdle: 2, // Maximum idle connections - helps close unused connections faster
+  idleTimeout: 60000, // Close idle connections after 60 seconds
   queueLimit: 0,
   connectTimeout: 10000, // 10 seconds timeout
+  enableKeepAlive: true, // Keep connections alive to reuse them
+  keepAliveInitialDelay: 10000, // 10 seconds delay before first keep-alive packet
 });
 
 export default pool;
